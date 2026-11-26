@@ -787,7 +787,7 @@ applyLang(lang, false);
 
 /* choix du stockage */
 const onClaude = /(^|\.)claude(usercontent)?\.(ai|site)$|claudeusercontent|anthropic/.test(location.hostname) || !!window.claude?.use;
-if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && !onClaude && location.protocol === "https:") boot(supaStore());
+if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && !onClaude && /^https?:$/.test(location.protocol)) boot(supaStore());
 else if (window.claude?.use) {
  Promise.all([claude.use("db"), claude.use("user"), claude.use("downloads"), claude.use("assets")]).then(async ([db, user, downloads, assets]) => {
   dl = downloads;
